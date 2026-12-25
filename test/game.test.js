@@ -87,13 +87,12 @@ test('the tail cell is free: following your own tail is allowed', () => {
 
 test('filling the board wins instead of crashing', () => {
   const game = new Game({ width: 5, height: 5, seed: 1, startLength: 24 });
-  game.snake = [];
-  for (let y = 0; y < 5; y++) for (let x = 0; x < 5; x++) game.snake.push({ x, y });
-  game.snake.pop();
+  const cells = [];
+  for (let y = 0; y < 5; y++) for (let x = 0; x < 5; x++) cells.push({ x, y });
+  cells.pop();
   game.food = { x: 4, y: 4 };
-  game.snake = game.snake.reverse();
+  game.snake = cells.reverse();   // every cell but one, with the head beside the last
   game.direction = 'right';
-  game.snake[0] = { x: 3, y: 4 };
   game.step();
   assert.ok(game.over && game.won);
 });
