@@ -1,7 +1,7 @@
 {
   "name": "snake-game",
-  "version": "1.0.0",
-  "description": "Snake on a canvas with the game rules separated from rendering and unit tested: wrap mode, queued turns, touch controls and a saved high score.",
+  "version": "2.0.0",
+  "description": "Snake in 3D on a cube planet, with a computer player, second chances and finished games as links. The rules are plain JavaScript with tests.",
   "type": "module",
   "private": true,
   "scripts": {
